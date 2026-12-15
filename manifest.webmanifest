@@ -1,0 +1,17 @@
+{
+  "name": "POS Mie Ayam Pangsit Bangka NANDO",
+  "short_name": "POS NANDO",
+  "description": "Aplikasi kasir Mie Ayam Pangsit Bangka NANDO: total otomatis, QRIS bernominal, riwayat, dan laporan pendapatan.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F4F0",
+  "theme_color": "#B4232A",
+  "lang": "id",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

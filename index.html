@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#B4232A">
+  <meta name="description" content="Aplikasi kasir (POS) Mie Ayam Pangsit Bangka NANDO">
+  <title>POS Mie Ayam NANDO</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="login" class="login">
+    <div class="login-card">
+      <img src="icons/icon-192.png" alt="" class="login-logo">
+      <h1>Mie Ayam Pangsit Bangka<br><span>"NANDO"</span></h1>
+      <p class="muted">Aplikasi Kasir (POS)</p>
+      <div class="role-switch">
+        <button type="button" class="role active" data-role="kasir">Kasir</button>
+        <button type="button" class="role" data-role="pemilik">Pemilik</button>
+      </div>
+      <form id="loginForm">
+        <label for="pin">PIN</label>
+        <input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••" required>
+        <p id="loginError" class="error" hidden>PIN salah, coba lagi.</p>
+        <button type="submit" class="btn primary block">Masuk</button>
+      </form>
+      <p class="hint">PIN awal: Kasir <b>1111</b> · Pemilik <b>9999</b></p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="">
+        <div><b>Mie Ayam NANDO</b><small id="roleLabel">Kasir</small></div>
+      </div>
+      <nav id="nav" class="nav">
+        <button data-view="kasir" class="active">Kasir</button>
+        <button data-view="riwayat">Riwayat</button>
+        <button data-view="laporan" data-owner>Laporan</button>
+        <button data-view="menu" data-owner>Menu</button>
+        <button data-view="pengaturan" data-owner>Pengaturan</button>
+      </nav>
+      <div class="top-right">
+        <span id="netStatus" class="net"></span>
+        <button id="installBtn" class="btn small ghost" hidden>Install</button>
+        <button id="logoutBtn" class="btn small ghost">Keluar</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- KASIR -->
+      <section id="view-kasir" class="view active">
+        <div class="pos">
+          <div class="pos-menu">
+            <div id="catTabs" class="chips"></div>
+            <div class="mie-row">
+              <span class="muted">Jenis mie:</span>
+              <div id="mieChips" class="chips small"></div>
+            </div>
+            <div id="menuGrid" class="menu-grid"></div>
+          </div>
+          <aside class="pos-cart">
+            <div class="cart-head">
+              <h2>Pesanan</h2>
+              <button id="clearCart" class="link">Kosongkan</button>
+            </div>
+            <div id="cartList" class="cart-list"></div>
+            <div class="cart-total">
+              <span>Total</span><b id="cartTotal">Rp0</b>
+            </div>
+            <p id="cartCount" class="muted small-text">0 porsi</p>
+            <div class="pay-buttons">
+              <button id="payCash" class="btn big" disabled>Tunai</button>
+              <button id="payQris" class="btn big primary" disabled>QRIS</button>
+            </div>
+          </aside>
+        </div>
+        <div class="mobile-bar" id="mobileBar" hidden>
+          <div><small id="mbCount">0 porsi</small><b id="mbTotal">Rp0</b></div>
+          <button class="btn primary" id="mbGo">Lihat Pesanan &amp; Bayar</button>
+        </div>
+      </section>
+
+      <!-- RIWAYAT -->
+      <section id="view-riwayat" class="view">
+        <div class="view-head">
+          <h2>Riwayat Transaksi</h2>
+          <input type="date" id="histDate">
+        </div>
+        <div id="histSummary" class="muted"></div>
+        <div class="table-wrap"><table class="table" id="histTable"></table></div>
+      </section>
+
+      <!-- LAPORAN -->
+      <section id="view-laporan" class="view">
+        <div class="view-head">
+          <h2>Laporan Pendapatan</h2>
+          <div class="report-ctrl">
+            <div class="chips" id="periodChips">
+              <button data-p="harian" class="chip active">Harian</button>
+              <button data-p="bulanan" class="chip">Bulanan</button>
+              <button data-p="tahunan" class="chip">Tahunan</button>
+            </div>
+            <input type="date" id="repDate">
+            <input type="month" id="repMonth" hidden>
+            <select id="repYear" hidden></select>
+            <button id="exportCsv" class="btn small">Ekspor CSV</button>
+            <button id="printReport" class="btn small">Cetak</button>
+          </div>
+        </div>
+        <div id="printArea">
+          <h3 id="repTitle" class="print-only"></h3>
+          <div class="tiles" id="repTiles"></div>
+          <div class="rep-grid">
+            <div class="card">
+              <h3 id="chartTitle">Pendapatan</h3>
+              <div id="repChart" class="bars"></div>
+            </div>
+            <div class="card">
+              <h3>Menu Terlaris</h3>
+              <table class="table" id="topTable"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section id="view-menu" class="view">
+        <div class="view-head">
+          <h2>Kelola Menu</h2>
+          <button id="addMenu" class="btn small primary">+ Tambah Menu</button>
+        </div>
+        <div class="table-wrap"><table class="table" id="menuTable"></table></div>
+      </section>
+
+      <!-- PENGATURAN -->
+      <section id="view-pengaturan" class="view">
+        <h2>Pengaturan</h2>
+        <form id="settingsForm" class="card form">
+          <label>Nama toko <input id="setNama" required></label>
+          <label>Alamat <input id="setAlamat"></label>
+          <label>Kode QRIS toko (teks payload QRIS statis)
+            <textarea id="setQris" rows="3" spellcheck="false"></textarea>
+            <small class="muted">Salin teks dari QRIS statis toko (hasil scan QR dengan aplikasi pembaca QR). Aplikasi akan menambahkan nominal ke QR secara otomatis. Bawaan aplikasi adalah QRIS DEMO.</small>
+          </label>
+          <div class="two">
+            <label>PIN kasir <input id="setPinKasir" inputmode="numeric" maxlength="6" required></label>
+            <label>PIN pemilik <input id="setPinPemilik" inputmode="numeric" maxlength="6" required></label>
+          </div>
+          <button class="btn primary">Simpan Pengaturan</button>
+          <p id="setSaved" class="ok" hidden>Pengaturan tersimpan.</p>
+        </form>
+        <div class="card form">
+          <h3>Data</h3>
+          <p class="muted">Semua data tersimpan di perangkat ini. Lakukan backup secara berkala.</p>
+          <div class="btn-row">
+            <button id="backupBtn" class="btn small">Backup data (JSON)</button>
+            <label class="btn small file">Pulihkan backup<input type="file" id="restoreFile" accept="application/json" hidden></label>
+            <button id="demoBtn" class="btn small">Isi data contoh 60 hari</button>
+            <button id="wipeBtn" class="btn small danger">Hapus semua transaksi</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- STRUK (untuk cetak) -->
+  <div id="receiptPrint" class="receipt-print"></div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/qrcode.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
